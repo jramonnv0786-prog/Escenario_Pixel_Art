@@ -28,8 +28,6 @@ public class PlayerHealth : MonoBehaviour
     private int _currentHealth;
     private float _invulnerableTimer;
 
-    public int CurrentHealth => _currentHealth;
-    public int MaxHealth => _maxHealth;
     public bool IsDead => _currentHealth == 0;
     public bool IsInvulnerable => _invulnerableTimer > 0f;
 

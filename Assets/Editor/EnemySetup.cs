@@ -87,12 +87,12 @@ public static class EnemySetup
             box.offset = new Vector2(0f, 0.3f);
 
             SpriteFlipbook flipbook = enemy.AddComponent<SpriteFlipbook>();
-            SetFrames(flipbook, walk01, walk02);
+            SerializedFieldUtility.SetObjects(flipbook, "_frames", new Object[] { walk01, walk02 });
 
             enemy.AddComponent<EnemyPatrol>();
 
             EnemyStomp stomp = enemy.AddComponent<EnemyStomp>();
-            SetObjectField(stomp, "_squashedSprite", squashed);
+            SerializedFieldUtility.SetObject(stomp, "_squashedSprite", squashed);
 
             return PrefabUtility.SaveAsPrefabAsset(enemy, PrefabPath);
         }
@@ -121,9 +121,8 @@ public static class EnemySetup
             enemy.name = $"EnemyBeetle_{i + 1:00}";
             enemy.transform.position = Placements[i].position;
 
-            SerializedObject patrol = new SerializedObject(enemy.GetComponent<EnemyPatrol>());
-            patrol.FindProperty("_startsMovingRight").boolValue = Placements[i].startsMovingRight;
-            patrol.ApplyModifiedPropertiesWithoutUndo();
+            EnemyPatrol patrol = enemy.GetComponent<EnemyPatrol>();
+            SerializedFieldUtility.SetBool(patrol, "_startsMovingRight", Placements[i].startsMovingRight);
         }
 
         Selection.activeGameObject = container;
@@ -132,27 +131,6 @@ public static class EnemySetup
     private static Sprite LoadSprite(string fileName)
     {
         return AssetDatabase.LoadAssetAtPath<Sprite>($"{SpriteFolder}/{fileName}.png");
-    }
-
-    private static void SetFrames(SpriteFlipbook flipbook, params Sprite[] frames)
-    {
-        SerializedObject serialized = new SerializedObject(flipbook);
-        SerializedProperty framesProperty = serialized.FindProperty("_frames");
-        framesProperty.arraySize = frames.Length;
-
-        for (int i = 0; i < frames.Length; i++)
-        {
-            framesProperty.GetArrayElementAtIndex(i).objectReferenceValue = frames[i];
-        }
-
-        serialized.ApplyModifiedPropertiesWithoutUndo();
-    }
-
-    private static void SetObjectField(Object target, string fieldName, Object value)
-    {
-        SerializedObject serialized = new SerializedObject(target);
-        serialized.FindProperty(fieldName).objectReferenceValue = value;
-        serialized.ApplyModifiedPropertiesWithoutUndo();
     }
 
     private static void EnsureFolder(string parent, string folderName)

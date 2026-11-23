@@ -197,7 +197,7 @@ public static class LevelBuilder
         sr.drawMode = SpriteDrawMode.Tiled;
         sr.size = new Vector2(sp.bounds.size.x * 3f, sp.bounds.size.y);
         sr.sortingOrder = order;
-        go.AddComponent<ParallaxLayer>().factor = factor;
+        SerializedFieldUtility.SetFloat(go.AddComponent<ParallaxLayer>(), "_factor", factor);
     }
 
     static void SetupCamera()

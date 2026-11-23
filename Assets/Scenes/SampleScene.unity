@@ -256,10 +256,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2baa6d512b7232b49ab146df72911cb1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  factor: 0.5
-  repetirHorizontal: 1
-  seguirVertical: 0
-  pixelsPerUnit: 16
+  _factor: 0.5
 --- !u!212 &190455305
 SpriteRenderer:
   serializedVersion: 3
@@ -3002,6 +2999,7 @@ GameObject:
   m_Component:
   - component: {fileID: 464755341}
   - component: {fileID: 464755342}
+  - component: {fileID: 464755343}
   m_Layer: 0
   m_Name: Nivel_Ruinas
   m_TagString: Untagged
@@ -3041,11 +3039,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ffdead48b40db84984f912df87be36a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelManager
-  spawnPoint: {fileID: 568021704}
-  player: {fileID: 732414055}
-  lives: 3
-  respawnDelay: 0.6
-  victoryDelay: 2
+  _spawnPoint: {fileID: 568021704}
+  _player: {fileID: 732414055}
+  _lives: 3
+  _respawnDelaySeconds: 0.6
+  _victoryDelaySeconds: 2
+--- !u!114 &464755343
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 464755340}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6190dce7adc267449c5a560b6633c69, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelHud
 --- !u!1 &469219518
 GameObject:
   m_ObjectHideFlags: 0
@@ -3405,12 +3415,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96bbc259fff654e44a443b0995b877f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow2D
-  target: {fileID: 732414059}
-  minX: 10
-  maxX: 50
-  fixedY: 5.625
-  lookAhead: 1.5
-  smoothTime: 0.12
+  _target: {fileID: 732414059}
+  _minX: 10
+  _maxX: 50
+  _fixedY: 5.625
+  _lookAhead: 1.5
+  _smoothTime: 0.12
 --- !u!1 &542297314
 GameObject:
   m_ObjectHideFlags: 0
@@ -4212,18 +4222,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2138b49c61dcac441810a937f580cb8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController2D
-  walkSpeed: 6
-  runSpeed: 9.5
-  acceleration: 60
-  deceleration: 70
-  airControl: 0.65
-  jumpHeight: 3.6
-  jumpCutMultiplier: 0.45
-  fallGravityMultiplier: 1.9
-  maxFallSpeed: 18
-  coyoteTime: 0.1
-  jumpBuffer: 0.1
-  groundCheckSize: {x: 0.5, y: 0.08}
+  _walkSpeed: 6
+  _runSpeed: 9.5
+  _acceleration: 60
+  _deceleration: 70
+  _airControl: 0.65
+  _jumpHeight: 3.6
+  _jumpCutMultiplier: 0.45
+  _fallGravityMultiplier: 1.9
+  _maxFallSpeed: 18
+  _coyoteTimeSeconds: 0.1
+  _jumpBufferSeconds: 0.1
+  _groundCheckSize: {x: 0.5, y: 0.08}
 --- !u!61 &732414056
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5892,10 +5902,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2baa6d512b7232b49ab146df72911cb1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  factor: 0.8
-  repetirHorizontal: 1
-  seguirVertical: 0
-  pixelsPerUnit: 16
+  _factor: 0.8
 --- !u!212 &1651733773
 SpriteRenderer:
   serializedVersion: 3
@@ -7412,10 +7419,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2baa6d512b7232b49ab146df72911cb1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  factor: 0.95
-  repetirHorizontal: 1
-  seguirVertical: 0
-  pixelsPerUnit: 16
+  _factor: 0.95
 --- !u!212 &2050556069
 SpriteRenderer:
   serializedVersion: 3
