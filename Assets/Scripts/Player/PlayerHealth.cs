@@ -3,7 +3,7 @@ using UnityEngine;
 // Salud del jugador dentro de cada vida del marcador: aguanta varios golpes de enemigo.
 // Al quedarse sin salud, pide al LevelManager que reste una vida y haga el respawn.
 // Basado en el ejemplo PlayerHealth de la guía de estilo de C# del módulo.
-[RequireComponent(typeof(PlayerController2D), typeof(Animator))]
+[RequireComponent(typeof(PlayerController2D), typeof(Animator), typeof(AudioSource))]
 public class PlayerHealth : MonoBehaviour
 {
     // Parámetro del Animator: mientras es true, el estado Hurt hace parpadear el sprite.
@@ -27,8 +27,14 @@ public class PlayerHealth : MonoBehaviour
     [Tooltip("Altura del salto de retroceso, en tiles.")]
     private float _knockbackHeight = 1f;
 
+    [Header("Sonido")]
+    [SerializeField]
+    [Tooltip("Efecto que suena al recibir un golpe.")]
+    private AudioClip _hurtSound;
+
     private PlayerController2D _controller;
     private Animator _animator;
+    private AudioSource _audioSource;
     private int _currentHealth;
     private float _invulnerableTimer;
 
@@ -39,6 +45,7 @@ public class PlayerHealth : MonoBehaviour
     {
         _controller = GetComponent<PlayerController2D>();
         _animator = GetComponent<Animator>();
+        _audioSource = GetComponent<AudioSource>();
         _maxHealth = Mathf.Max(1, _maxHealth);
     }
 
@@ -67,6 +74,7 @@ public class PlayerHealth : MonoBehaviour
         }
 
         _currentHealth = Mathf.Max(0, _currentHealth - damageAmount);
+        _audioSource.PlayOneShot(_hurtSound);
 
         if (IsDead)
         {

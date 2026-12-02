@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 
 // Reglas del nivel: vidas, respawn en el SpawnPoint y paso al siguiente nivel.
@@ -23,9 +24,11 @@ public class LevelManager : MonoBehaviour
     [Tooltip("Segundos entre perder una vida y reaparecer.")]
     private float _respawnDelaySeconds = 0.6f;
 
-    [SerializeField, Min(0f)]
-    [Tooltip("Segundos que se muestra el mensaje de victoria antes de cargar el siguiente nivel.")]
-    private float _victoryDelaySeconds = 2f;
+
+    [Header("Eventos")]
+    [SerializeField]
+    [Tooltip("Qué pasa al llegar a la meta. Se conecta en el Inspector: mostrar el panel final.")]
+    private UnityEvent _onLevelCompleted;
 
     private Vector3 _respawnPosition;
     private int _coins;
@@ -76,7 +79,7 @@ public class LevelManager : MonoBehaviour
         _isLevelComplete = true;
         _player.ControlEnabled = false;
         _player.Stop();
-        StartCoroutine(LoadNextLevelRoutine());
+        _onLevelCompleted.Invoke();
     }
 
     private IEnumerator RespawnRoutine()
@@ -100,18 +103,5 @@ public class LevelManager : MonoBehaviour
         _player.gameObject.SetActive(true);
         _player.ControlEnabled = true;
         _isRespawning = false;
-    }
-
-    private IEnumerator LoadNextLevelRoutine()
-    {
-        yield return new WaitForSeconds(_victoryDelaySeconds);
-
-        int nextSceneIndex = SceneManager.GetActiveScene().buildIndex + 1;
-
-        // Si no hay más escenas, se queda mostrando el mensaje de victoria.
-        if (nextSceneIndex < SceneManager.sceneCountInBuildSettings)
-        {
-            SceneManager.LoadScene(nextSceneIndex);
-        }
     }
 }

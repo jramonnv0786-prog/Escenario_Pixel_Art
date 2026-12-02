@@ -1,10 +1,9 @@
 using UnityEngine;
 
-// Marcador en pantalla: vidas y mensaje de nivel completado.
+// Marcador provisional con las vidas. Se sustituirá por un Canvas en el paso del HUD.
 [RequireComponent(typeof(LevelManager))]
 public class LevelHud : MonoBehaviour
 {
-    private const string LevelCompleteMessage = "¡NIVEL COMPLETADO!";
     private const int MinFontSize = 14;
 
     private LevelManager _levelManager;
@@ -23,18 +22,5 @@ public class LevelHud : MonoBehaviour
         };
 
         GUI.Label(new Rect(16, 10, 400, 60), $"Vidas: {Mathf.Max(_levelManager.Lives, 0)}", labelStyle);
-
-        if (!_levelManager.IsLevelComplete)
-        {
-            return;
-        }
-
-        GUIStyle messageStyle = new GUIStyle(labelStyle)
-        {
-            fontSize = Screen.height / 12,
-            alignment = TextAnchor.MiddleCenter
-        };
-
-        GUI.Label(new Rect(0, 0, Screen.width, Screen.height), LevelCompleteMessage, messageStyle);
     }
 }

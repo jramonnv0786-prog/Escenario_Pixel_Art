@@ -5,7 +5,7 @@ using UnityEngine;
 // si le cae encima, el enemigo muere y el jugador rebota;
 // si le toca de lado, le hace daño (PlayerHealth decide cuándo pierde la vida).
 [RequireComponent(typeof(Rigidbody2D), typeof(BoxCollider2D), typeof(EnemyPatrol))]
-[RequireComponent(typeof(Animator))]
+[RequireComponent(typeof(Animator), typeof(AudioSource))]
 public class EnemyStomp : MonoBehaviour
 {
     private const string SquashTrigger = "Squash";
@@ -25,10 +25,16 @@ public class EnemyStomp : MonoBehaviour
     [Tooltip("Segundos que se ve el enemigo aplastado antes de desaparecer.")]
     private float _removeDelaySeconds = 0.5f;
 
+    [Header("Sonido")]
+    [SerializeField]
+    [Tooltip("Efecto que suena al aplastar al enemigo.")]
+    private AudioClip _stompSound;
+
     private Rigidbody2D _rigidbody;
     private BoxCollider2D _collider;
     private EnemyPatrol _patrol;
     private Animator _animator;
+    private AudioSource _audioSource;
     private bool _isDead;
 
     private void Awake()
@@ -37,6 +43,7 @@ public class EnemyStomp : MonoBehaviour
         _collider = GetComponent<BoxCollider2D>();
         _patrol = GetComponent<EnemyPatrol>();
         _animator = GetComponent<Animator>();
+        _audioSource = GetComponent<AudioSource>();
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -115,6 +122,7 @@ public class EnemyStomp : MonoBehaviour
 
         // El Animator pasa del estado Walk a Squashed (sprite aplastado).
         _animator.SetTrigger(SquashTrigger);
+        _audioSource.PlayOneShot(_stompSound);
 
         // Sin collider caería por el suelo, así que se congela en el sitio.
         _collider.enabled = false;

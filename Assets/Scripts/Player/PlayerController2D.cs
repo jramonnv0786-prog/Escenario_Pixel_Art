@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 // Control de plataformas 2D: caminar y correr con aceleración, salto de altura variable,
 // coyote time, jump buffer y más gravedad al caer.
-[RequireComponent(typeof(Rigidbody2D), typeof(BoxCollider2D))]
+[RequireComponent(typeof(Rigidbody2D), typeof(BoxCollider2D), typeof(AudioSource))]
 public class PlayerController2D : MonoBehaviour
 {
     private const float InputDeadZone = 0.01f;
@@ -60,12 +60,18 @@ public class PlayerController2D : MonoBehaviour
     [Tooltip("Tamaño de la caja que comprueba el suelo bajo los pies.")]
     private Vector2 _groundCheckSize = new Vector2(0.5f, 0.08f);
 
+    [Header("Sonido")]
+    [SerializeField]
+    [Tooltip("Efecto que suena al saltar.")]
+    private AudioClip _jumpSound;
+
     private readonly Collider2D[] _groundHits = new Collider2D[8];
 
     private Rigidbody2D _rigidbody;
     private BoxCollider2D _collider;
     private ContactFilter2D _groundFilter;
     private SpriteRenderer _spriteRenderer;
+    private AudioSource _audioSource;
     private InputAction _moveAction;
     private InputAction _jumpAction;
     private InputAction _runAction;
@@ -81,6 +87,7 @@ public class PlayerController2D : MonoBehaviour
         _rigidbody = GetComponent<Rigidbody2D>();
         _collider = GetComponent<BoxCollider2D>();
         _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        _audioSource = GetComponent<AudioSource>();
         _baseGravity = _rigidbody.gravityScale;
         _groundFilter = ContactFilter2D.noFilter; // Los triggers se descartan en CheckGround.
         CreateInputActions();
@@ -140,6 +147,7 @@ public class PlayerController2D : MonoBehaviour
             _jumpBufferCounter = 0f;
             _coyoteCounter = 0f;
             _isGrounded = false;
+            _audioSource.PlayOneShot(_jumpSound);
         }
 
         _rigidbody.gravityScale = verticalSpeed < 0f ? _baseGravity * _fallGravityMultiplier : _baseGravity;
