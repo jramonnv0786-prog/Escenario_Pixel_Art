@@ -4,7 +4,7 @@ TextureImporter:
   internalIDToNameTable:
   - first:
       213: -2959308055445248892
-    second: santuario_cristal_0
+    second: spr_decor_crystal_shrine_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,7 +115,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: santuario_cristal_0
+      name: spr_decor_crystal_shrine_0
       rect:
         serializedVersion: 2
         x: 1
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      santuario_cristal_0: -2959308055445248892
+      spr_decor_crystal_shrine_0: -2959308055445248892
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

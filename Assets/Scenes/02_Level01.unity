@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 47466201}
   - component: {fileID: 47466202}
   m_Layer: 0
-  m_Name: hierba_b
+  m_Name: Grass02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -223,7 +223,7 @@ GameObject:
   - component: {fileID: 190455305}
   - component: {fileID: 190455304}
   m_Layer: 0
-  m_Name: Bosque
+  m_Name: Forest
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -328,7 +328,7 @@ GameObject:
   - component: {fileID: 258449526}
   - component: {fileID: 258449527}
   m_Layer: 0
-  m_Name: santuario_cristal
+  m_Name: CrystalShrine
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -420,7 +420,7 @@ GameObject:
   - component: {fileID: 315880068}
   - component: {fileID: 315880069}
   m_Layer: 0
-  m_Name: farol
+  m_Name: Lantern
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -512,7 +512,7 @@ GameObject:
   - component: {fileID: 342035053}
   - component: {fileID: 342035054}
   m_Layer: 0
-  m_Name: hierba_a
+  m_Name: Grass01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -674,7 +674,7 @@ GameObject:
   - component: {fileID: 354609452}
   - component: {fileID: 354609451}
   m_Layer: 0
-  m_Name: Tilemap_Suelo
+  m_Name: Tilemap_Ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2816,7 +2816,7 @@ GameObject:
   - component: {fileID: 397652649}
   - component: {fileID: 397652650}
   m_Layer: 0
-  m_Name: setas
+  m_Name: Mushrooms
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2908,7 +2908,7 @@ GameObject:
   - component: {fileID: 398643657}
   - component: {fileID: 398643658}
   m_Layer: 0
-  m_Name: hierba_b
+  m_Name: Grass02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3001,7 +3001,7 @@ GameObject:
   - component: {fileID: 464755342}
   - component: {fileID: 464755343}
   m_Layer: 0
-  m_Name: Nivel_Ruinas
+  m_Name: Level01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3067,7 +3067,7 @@ GameObject:
   - component: {fileID: 469219519}
   - component: {fileID: 469219520}
   m_Layer: 0
-  m_Name: hierba_b
+  m_Name: Grass02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3159,7 +3159,7 @@ GameObject:
   - component: {fileID: 491275936}
   - component: {fileID: 491275937}
   m_Layer: 0
-  m_Name: hierba_b
+  m_Name: Grass02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3432,7 +3432,7 @@ GameObject:
   - component: {fileID: 542297315}
   - component: {fileID: 542297316}
   m_Layer: 0
-  m_Name: hierba_b
+  m_Name: Grass02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3524,7 +3524,7 @@ GameObject:
   - component: {fileID: 551365019}
   - component: {fileID: 551365020}
   m_Layer: 0
-  m_Name: arbusto
+  m_Name: Bush
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3616,7 +3616,7 @@ GameObject:
   - component: {fileID: 564069810}
   - component: {fileID: 564069811}
   m_Layer: 0
-  m_Name: hierba_b
+  m_Name: Grass02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3739,7 +3739,7 @@ GameObject:
   - component: {fileID: 610827255}
   - component: {fileID: 610827256}
   m_Layer: 0
-  m_Name: hierba_a
+  m_Name: Grass01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3935,7 +3935,7 @@ GameObject:
   - component: {fileID: 630977232}
   - component: {fileID: 630977233}
   m_Layer: 0
-  m_Name: farol
+  m_Name: Lantern
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4026,7 +4026,7 @@ GameObject:
   m_Component:
   - component: {fileID: 649841547}
   m_Layer: 0
-  m_Name: Logica
+  m_Name: Logic
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4107,7 +4107,7 @@ GameObject:
   - component: {fileID: 712112604}
   - component: {fileID: 712112605}
   m_Layer: 0
-  m_Name: arbusto
+  m_Name: Bush
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4422,7 +4422,7 @@ GameObject:
   - component: {fileID: 765680517}
   - component: {fileID: 765680518}
   m_Layer: 0
-  m_Name: farol
+  m_Name: Lantern
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4514,7 +4514,7 @@ GameObject:
   - component: {fileID: 836156677}
   - component: {fileID: 836156678}
   m_Layer: 0
-  m_Name: hierba_b
+  m_Name: Grass02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4606,7 +4606,7 @@ GameObject:
   - component: {fileID: 915062000}
   - component: {fileID: 915062001}
   m_Layer: 0
-  m_Name: arbusto
+  m_Name: Bush
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4697,7 +4697,7 @@ GameObject:
   m_Component:
   - component: {fileID: 930191441}
   m_Layer: 0
-  m_Name: Fondos
+  m_Name: Backgrounds
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4732,7 +4732,7 @@ GameObject:
   - component: {fileID: 942279993}
   - component: {fileID: 942279994}
   m_Layer: 0
-  m_Name: hierba_a
+  m_Name: Grass01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4824,7 +4824,7 @@ GameObject:
   - component: {fileID: 964393510}
   - component: {fileID: 964393511}
   m_Layer: 0
-  m_Name: hierba_b
+  m_Name: Grass02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4916,7 +4916,7 @@ GameObject:
   - component: {fileID: 997886054}
   - component: {fileID: 997886055}
   m_Layer: 0
-  m_Name: columna_rota
+  m_Name: BrokenColumn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5008,7 +5008,7 @@ GameObject:
   - component: {fileID: 1097030047}
   - component: {fileID: 1097030048}
   m_Layer: 0
-  m_Name: columna_rota
+  m_Name: BrokenColumn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5100,7 +5100,7 @@ GameObject:
   - component: {fileID: 1099761744}
   - component: {fileID: 1099761745}
   m_Layer: 0
-  m_Name: setas
+  m_Name: Mushrooms
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5254,7 +5254,7 @@ GameObject:
   - component: {fileID: 1257447950}
   - component: {fileID: 1257447951}
   m_Layer: 0
-  m_Name: farol
+  m_Name: Lantern
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5346,7 +5346,7 @@ GameObject:
   - component: {fileID: 1279769880}
   - component: {fileID: 1279769881}
   m_Layer: 0
-  m_Name: setas
+  m_Name: Mushrooms
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5438,7 +5438,7 @@ GameObject:
   - component: {fileID: 1359186345}
   - component: {fileID: 1359186346}
   m_Layer: 0
-  m_Name: setas
+  m_Name: Mushrooms
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5530,7 +5530,7 @@ GameObject:
   - component: {fileID: 1467856678}
   - component: {fileID: 1467856679}
   m_Layer: 0
-  m_Name: hierba_a
+  m_Name: Grass01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5684,7 +5684,7 @@ GameObject:
   - component: {fileID: 1501378783}
   - component: {fileID: 1501378784}
   m_Layer: 0
-  m_Name: hierba_a
+  m_Name: Grass01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5776,7 +5776,7 @@ GameObject:
   - component: {fileID: 1514689374}
   - component: {fileID: 1514689375}
   m_Layer: 0
-  m_Name: arco_inicio
+  m_Name: StartArch
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5869,7 +5869,7 @@ GameObject:
   - component: {fileID: 1651733773}
   - component: {fileID: 1651733772}
   m_Layer: 0
-  m_Name: Montanas
+  m_Name: Mountains
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5974,7 +5974,7 @@ GameObject:
   - component: {fileID: 1697368062}
   - component: {fileID: 1697368063}
   m_Layer: 0
-  m_Name: hierba_b
+  m_Name: Grass02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6066,7 +6066,7 @@ GameObject:
   - component: {fileID: 1725474016}
   - component: {fileID: 1725474017}
   m_Layer: 0
-  m_Name: hierba_b
+  m_Name: Grass02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6157,7 +6157,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1750379048}
   m_Layer: 0
-  m_Name: Decoracion
+  m_Name: Decoration
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6232,7 +6232,7 @@ GameObject:
   - component: {fileID: 1820334745}
   - component: {fileID: 1820334744}
   m_Layer: 0
-  m_Name: Tilemap_Plataformas
+  m_Name: Tilemap_Platforms
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6709,7 +6709,7 @@ GameObject:
   - component: {fileID: 1959893315}
   - component: {fileID: 1959893316}
   m_Layer: 0
-  m_Name: bandera_meta
+  m_Name: GoalFlag
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6801,7 +6801,7 @@ GameObject:
   - component: {fileID: 1969481512}
   - component: {fileID: 1969481513}
   m_Layer: 0
-  m_Name: silueta_personaje
+  m_Name: PlayerSilhouette
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6927,7 +6927,7 @@ GameObject:
   - component: {fileID: 2004409737}
   - component: {fileID: 2004409738}
   m_Layer: 0
-  m_Name: hierba_a
+  m_Name: Grass01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7019,7 +7019,7 @@ GameObject:
   - component: {fileID: 2019895708}
   - component: {fileID: 2019895709}
   m_Layer: 0
-  m_Name: setas
+  m_Name: Mushrooms
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7293,7 +7293,7 @@ GameObject:
   - component: {fileID: 2042581944}
   - component: {fileID: 2042581945}
   m_Layer: 0
-  m_Name: hierba_b
+  m_Name: Grass02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7386,7 +7386,7 @@ GameObject:
   - component: {fileID: 2050556069}
   - component: {fileID: 2050556068}
   m_Layer: 0
-  m_Name: Cielo
+  m_Name: Sky
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7491,7 +7491,7 @@ GameObject:
   - component: {fileID: 2072589568}
   - component: {fileID: 2072589569}
   m_Layer: 0
-  m_Name: arbusto
+  m_Name: Bush
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7583,7 +7583,7 @@ GameObject:
   - component: {fileID: 2096157294}
   - component: {fileID: 2096157295}
   m_Layer: 0
-  m_Name: farol
+  m_Name: Lantern
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7675,7 +7675,7 @@ GameObject:
   - component: {fileID: 2144522846}
   - component: {fileID: 2144522847}
   m_Layer: 0
-  m_Name: cartel
+  m_Name: Sign
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

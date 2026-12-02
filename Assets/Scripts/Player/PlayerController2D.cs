@@ -1,11 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Serialization;
 
 // Control de plataformas 2D: caminar y correr con aceleración, salto de altura variable,
 // coyote time, jump buffer y más gravedad al caer.
-// Teclado: A/D o flechas para moverse, Espacio, W o flecha arriba para saltar y Shift para correr.
-// Mando: stick izquierdo o cruceta para moverse, botón Sur para saltar y botón Oeste para correr.
 [RequireComponent(typeof(Rigidbody2D), typeof(BoxCollider2D))]
 public class PlayerController2D : MonoBehaviour
 {
@@ -13,53 +10,53 @@ public class PlayerController2D : MonoBehaviour
     private const float RisingSpeedThreshold = 0.05f;
 
     [Header("Movimiento")]
-    [SerializeField, FormerlySerializedAs("walkSpeed"), Min(0f)]
+    [SerializeField, Min(0f)]
     [Tooltip("Velocidad al caminar, en tiles por segundo.")]
     private float _walkSpeed = 6f;
 
-    [SerializeField, FormerlySerializedAs("runSpeed"), Min(0f)]
+    [SerializeField, Min(0f)]
     [Tooltip("Velocidad al correr, en tiles por segundo.")]
     private float _runSpeed = 9.5f;
 
-    [SerializeField, FormerlySerializedAs("acceleration"), Min(0f)]
+    [SerializeField, Min(0f)]
     [Tooltip("Cuánto gana velocidad por segundo al moverse.")]
     private float _acceleration = 60f;
 
-    [SerializeField, FormerlySerializedAs("deceleration"), Min(0f)]
+    [SerializeField, Min(0f)]
     [Tooltip("Cuánto pierde velocidad por segundo al soltar la dirección.")]
     private float _deceleration = 70f;
 
-    [SerializeField, FormerlySerializedAs("airControl"), Range(0f, 1f)]
+    [SerializeField, Range(0f, 1f)]
     [Tooltip("Proporción de control horizontal en el aire (1 = igual que en el suelo).")]
     private float _airControl = 0.65f;
 
     [Header("Salto")]
-    [SerializeField, FormerlySerializedAs("jumpHeight"), Min(0f)]
+    [SerializeField, Min(0f)]
     [Tooltip("Altura máxima del salto, en tiles.")]
     private float _jumpHeight = 3.6f;
 
-    [SerializeField, FormerlySerializedAs("jumpCutMultiplier"), Range(0f, 1f)]
+    [SerializeField, Range(0f, 1f)]
     [Tooltip("Velocidad de subida que se conserva al soltar el botón antes de tiempo.")]
     private float _jumpCutMultiplier = 0.45f;
 
-    [SerializeField, FormerlySerializedAs("fallGravityMultiplier"), Min(1f)]
+    [SerializeField, Min(1f)]
     [Tooltip("Multiplicador de la gravedad al caer, para un salto con peso.")]
     private float _fallGravityMultiplier = 1.9f;
 
-    [SerializeField, FormerlySerializedAs("maxFallSpeed"), Min(0f)]
+    [SerializeField, Min(0f)]
     [Tooltip("Velocidad máxima de caída, en tiles por segundo.")]
     private float _maxFallSpeed = 18f;
 
-    [SerializeField, FormerlySerializedAs("coyoteTime"), Min(0f)]
+    [SerializeField, Min(0f)]
     [Tooltip("Segundos en los que aún se puede saltar después de dejar el suelo.")]
     private float _coyoteTimeSeconds = 0.1f;
 
-    [SerializeField, FormerlySerializedAs("jumpBuffer"), Min(0f)]
+    [SerializeField, Min(0f)]
     [Tooltip("Segundos que se recuerda la pulsación de salto antes de tocar el suelo.")]
     private float _jumpBufferSeconds = 0.1f;
 
     [Header("Suelo")]
-    [SerializeField, FormerlySerializedAs("groundCheckSize")]
+    [SerializeField]
     [Tooltip("Tamaño de la caja que comprueba el suelo bajo los pies.")]
     private Vector2 _groundCheckSize = new Vector2(0.5f, 0.08f);
 

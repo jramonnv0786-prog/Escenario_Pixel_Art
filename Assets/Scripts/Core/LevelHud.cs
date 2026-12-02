@@ -1,7 +1,6 @@
 using UnityEngine;
 
 // Marcador en pantalla: vidas y mensaje de nivel completado.
-// Usa OnGUI de forma provisional; se sustituirá por un Canvas cuando hagamos la interfaz.
 [RequireComponent(typeof(LevelManager))]
 public class LevelHud : MonoBehaviour
 {

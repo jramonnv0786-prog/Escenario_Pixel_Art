@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 91d29b5279726684eadac289d83b41a6
+guid: 26e01234390afa943a47e2cd1a2e9623
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7168964932175372798
-    second: setas_0
+      213: 2371339400585593922
+    second: spr_player_silhouette_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: setas_0
+      name: spr_player_silhouette_0
       rect:
         serializedVersion: 2
-        x: 0
+        x: 1
         y: 0
-        width: 16
-        height: 13
+        width: 15
+        height: 24
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 20e54728068b28c90800000000000000
-      internalID: -7168964932175372798
+      spriteID: 244cac5fe90b8e020800000000000000
+      internalID: 2371339400585593922
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      setas_0: -7168964932175372798
+      spr_player_silhouette_0: 2371339400585593922
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

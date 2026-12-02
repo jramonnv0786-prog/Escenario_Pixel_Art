@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: bffc7e60a4d17c948bacab1e9a632699
+guid: 08a94a5224e12d14cb1be746b08a8ea1
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -676706507229993794
-    second: bandera_meta_0
+      213: -520320261171042114
+    second: spr_decor_lantern_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: bandera_meta_0
+      name: spr_decor_lantern_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
         width: 16
-        height: 80
+        height: 32
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: eb46c5b540bdb96f0800000000000000
-      internalID: -676706507229993794
+      spriteID: eb8267faa7377c8f0800000000000000
+      internalID: -520320261171042114
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      bandera_meta_0: -676706507229993794
+      spr_decor_lantern_0: -520320261171042114
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

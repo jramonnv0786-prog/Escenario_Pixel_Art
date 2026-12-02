@@ -1,8 +1,6 @@
 using UnityEngine;
 
 // Animación sencilla por fotogramas: cambia el sprite del SpriteRenderer en bucle.
-// Basta para un enemigo de 2 fotogramas. Para personajes con estados (Idle, Run, Jump)
-// usaremos un Animator.
 [RequireComponent(typeof(SpriteRenderer))]
 public class SpriteFlipbook : MonoBehaviour
 {

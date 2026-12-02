@@ -4,7 +4,7 @@ TextureImporter:
   internalIDToNameTable:
   - first:
       213: -4339237618384586510
-    second: tileset_16x16_0
+    second: spr_tileset_ruins_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,7 +115,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: tileset_16x16_0
+      name: spr_tileset_ruins_0
       rect:
         serializedVersion: 2
         x: 0
@@ -137,7 +137,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tileset_16x16_1
+      name: spr_tileset_ruins_1
       rect:
         serializedVersion: 2
         x: 16
@@ -159,7 +159,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tileset_16x16_2
+      name: spr_tileset_ruins_2
       rect:
         serializedVersion: 2
         x: 32
@@ -181,7 +181,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tileset_16x16_3
+      name: spr_tileset_ruins_3
       rect:
         serializedVersion: 2
         x: 48
@@ -203,7 +203,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tileset_16x16_4
+      name: spr_tileset_ruins_4
       rect:
         serializedVersion: 2
         x: 64
@@ -225,7 +225,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tileset_16x16_5
+      name: spr_tileset_ruins_5
       rect:
         serializedVersion: 2
         x: 80
@@ -247,7 +247,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tileset_16x16_6
+      name: spr_tileset_ruins_6
       rect:
         serializedVersion: 2
         x: 96
@@ -269,7 +269,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tileset_16x16_7
+      name: spr_tileset_ruins_7
       rect:
         serializedVersion: 2
         x: 112
@@ -291,7 +291,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tileset_16x16_8
+      name: spr_tileset_ruins_8
       rect:
         serializedVersion: 2
         x: 0
@@ -313,7 +313,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tileset_16x16_9
+      name: spr_tileset_ruins_9
       rect:
         serializedVersion: 2
         x: 16
@@ -335,7 +335,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tileset_16x16_10
+      name: spr_tileset_ruins_10
       rect:
         serializedVersion: 2
         x: 32
@@ -357,7 +357,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tileset_16x16_11
+      name: spr_tileset_ruins_11
       rect:
         serializedVersion: 2
         x: 48
@@ -379,7 +379,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tileset_16x16_12
+      name: spr_tileset_ruins_12
       rect:
         serializedVersion: 2
         x: 64
@@ -401,7 +401,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tileset_16x16_13
+      name: spr_tileset_ruins_13
       rect:
         serializedVersion: 2
         x: 80
@@ -423,7 +423,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tileset_16x16_14
+      name: spr_tileset_ruins_14
       rect:
         serializedVersion: 2
         x: 96
@@ -445,7 +445,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tileset_16x16_15
+      name: spr_tileset_ruins_15
       rect:
         serializedVersion: 2
         x: 112
@@ -467,7 +467,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tileset_16x16_16
+      name: spr_tileset_ruins_16
       rect:
         serializedVersion: 2
         x: 0
@@ -489,7 +489,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tileset_16x16_17
+      name: spr_tileset_ruins_17
       rect:
         serializedVersion: 2
         x: 16
@@ -511,7 +511,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tileset_16x16_18
+      name: spr_tileset_ruins_18
       rect:
         serializedVersion: 2
         x: 32
@@ -533,7 +533,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tileset_16x16_19
+      name: spr_tileset_ruins_19
       rect:
         serializedVersion: 2
         x: 48
@@ -555,7 +555,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tileset_16x16_20
+      name: spr_tileset_ruins_20
       rect:
         serializedVersion: 2
         x: 64
@@ -577,7 +577,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tileset_16x16_21
+      name: spr_tileset_ruins_21
       rect:
         serializedVersion: 2
         x: 80
@@ -599,7 +599,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tileset_16x16_22
+      name: spr_tileset_ruins_22
       rect:
         serializedVersion: 2
         x: 96
@@ -621,7 +621,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tileset_16x16_23
+      name: spr_tileset_ruins_23
       rect:
         serializedVersion: 2
         x: 112
@@ -656,30 +656,30 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      tileset_16x16_0: -4339237618384586510
-      tileset_16x16_1: -911207745
-      tileset_16x16_10: 1925327521
-      tileset_16x16_11: -373104517
-      tileset_16x16_12: 54005881
-      tileset_16x16_13: 783445084
-      tileset_16x16_14: -647641252
-      tileset_16x16_15: 197141413
-      tileset_16x16_16: -2111683233
-      tileset_16x16_17: 1917234919
-      tileset_16x16_18: 529227748
-      tileset_16x16_19: -4368263
-      tileset_16x16_2: -1001624139
-      tileset_16x16_20: 1131784042
-      tileset_16x16_21: 564300
-      tileset_16x16_22: -899026943
-      tileset_16x16_23: 98175486
-      tileset_16x16_3: -2075721622
-      tileset_16x16_4: 959559798
-      tileset_16x16_5: 53583109
-      tileset_16x16_6: 1890402987
-      tileset_16x16_7: 47297520
-      tileset_16x16_8: -1806860238
-      tileset_16x16_9: 187591815
+      spr_tileset_ruins_0: -4339237618384586510
+      spr_tileset_ruins_1: -911207745
+      spr_tileset_ruins_10: 1925327521
+      spr_tileset_ruins_11: -373104517
+      spr_tileset_ruins_12: 54005881
+      spr_tileset_ruins_13: 783445084
+      spr_tileset_ruins_14: -647641252
+      spr_tileset_ruins_15: 197141413
+      spr_tileset_ruins_16: -2111683233
+      spr_tileset_ruins_17: 1917234919
+      spr_tileset_ruins_18: 529227748
+      spr_tileset_ruins_19: -4368263
+      spr_tileset_ruins_2: -1001624139
+      spr_tileset_ruins_20: 1131784042
+      spr_tileset_ruins_21: 564300
+      spr_tileset_ruins_22: -899026943
+      spr_tileset_ruins_23: 98175486
+      spr_tileset_ruins_3: -2075721622
+      spr_tileset_ruins_4: 959559798
+      spr_tileset_ruins_5: 53583109
+      spr_tileset_ruins_6: 1890402987
+      spr_tileset_ruins_7: 47297520
+      spr_tileset_ruins_8: -1806860238
+      spr_tileset_ruins_9: 187591815
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

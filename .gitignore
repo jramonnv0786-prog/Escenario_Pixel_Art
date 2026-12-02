@@ -34,3 +34,6 @@ crashlytics-build.properties
 # Sistema
 .DS_Store
 Thumbs.db
+
+# Herramientas de editor retiradas (copia local, no se entrega)
+/_backup_editor_tools/

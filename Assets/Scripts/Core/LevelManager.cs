@@ -1,31 +1,29 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.Serialization;
 
 // Reglas del nivel: vidas, respawn en el SpawnPoint y paso al siguiente nivel.
-// El marcador en pantalla lo dibuja LevelHud.
 public class LevelManager : MonoBehaviour
 {
     [Header("Referencias")]
-    [SerializeField, FormerlySerializedAs("spawnPoint")]
+    [SerializeField]
     [Tooltip("Punto A: donde aparece el jugador al empezar y al perder una vida.")]
     private Transform _spawnPoint;
 
-    [SerializeField, FormerlySerializedAs("player")]
+    [SerializeField]
     [Tooltip("Si se deja vacío, se busca el PlayerController2D de la escena.")]
     private PlayerController2D _player;
 
     [Header("Reglas")]
-    [SerializeField, FormerlySerializedAs("lives"), Min(0)]
+    [SerializeField, Min(0)]
     [Tooltip("Vidas extra. Al perder una vida con 0, el nivel se reinicia.")]
     private int _lives = 3;
 
-    [SerializeField, FormerlySerializedAs("respawnDelay"), Min(0f)]
+    [SerializeField, Min(0f)]
     [Tooltip("Segundos entre perder una vida y reaparecer.")]
     private float _respawnDelaySeconds = 0.6f;
 
-    [SerializeField, FormerlySerializedAs("victoryDelay"), Min(0f)]
+    [SerializeField, Min(0f)]
     [Tooltip("Segundos que se muestra el mensaje de victoria antes de cargar el siguiente nivel.")]
     private float _victoryDelaySeconds = 2f;
 

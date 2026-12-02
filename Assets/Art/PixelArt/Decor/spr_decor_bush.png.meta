@@ -4,7 +4,7 @@ TextureImporter:
   internalIDToNameTable:
   - first:
       213: -4491312292937690789
-    second: arbusto_0
+    second: spr_decor_bush_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,7 +115,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: arbusto_0
+      name: spr_decor_bush_0
       rect:
         serializedVersion: 2
         x: 1
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      arbusto_0: -4491312292937690789
+      spr_decor_bush_0: -4491312292937690789
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 26e01234390afa943a47e2cd1a2e9623
+guid: b3a1bd8b0a3542b4888d20b3e0a826fd
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2371339400585593922
-    second: silueta_personaje_0
+      213: -5343633134891966887
+    second: spr_decor_grass_01_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: silueta_personaje_0
+      name: spr_decor_grass_01_0
       rect:
         serializedVersion: 2
-        x: 1
+        x: 0
         y: 0
-        width: 15
-        height: 24
+        width: 16
+        height: 8
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 244cac5fe90b8e020800000000000000
-      internalID: 2371339400585593922
+      spriteID: 95ed1c0c9f997d5b0800000000000000
+      internalID: -5343633134891966887
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      silueta_personaje_0: 2371339400585593922
+      spr_decor_grass_01_0: -5343633134891966887
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

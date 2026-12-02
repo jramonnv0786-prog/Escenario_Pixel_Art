@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 9e39bb51327e6894496891460c836fb7
+guid: 4e557e0333cc6874eb5ef09a309c7286
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 868302881426541554
-    second: hierba_b_0
+      213: -6849804090411069693
+    second: spr_decor_broken_column_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: hierba_b_0
+      name: spr_decor_broken_column_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
         width: 16
-        height: 8
+        height: 45
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2fb80e4ced4dc0c00800000000000000
-      internalID: 868302881426541554
+      spriteID: 30fc70ab87b90f0a0800000000000000
+      internalID: -6849804090411069693
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      hierba_b_0: 868302881426541554
+      spr_decor_broken_column_0: -6849804090411069693
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

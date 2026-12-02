@@ -1,16 +1,15 @@
 using UnityEngine;
-using UnityEngine.Serialization;
 
 // Capa de fondo con parallax horizontal, infinita y ajustada a la rejilla de píxeles.
 // Va en un GameObject con SpriteRenderer en Draw Mode Tiled, con 3 veces el ancho del sprite.
 // Factor: 0 = se mueve con el mundo (terreno) y 1 = pegada a la cámara (cielo).
-// Valores de este nivel: Cielo 0.95, Montañas 0.8 y Bosque 0.5.
+// En este nivel: Sky 0.95, Mountains 0.8 y Forest 0.5.
 [DefaultExecutionOrder(1000)] // Después de CameraFollow2D, para usar la posición final de la cámara.
 public class ParallaxLayer : MonoBehaviour
 {
     private const int PixelsPerUnit = 16;
 
-    [SerializeField, FormerlySerializedAs("factor"), Range(0f, 1f)]
+    [SerializeField, Range(0f, 1f)]
     [Tooltip("0 = se mueve con el mundo, 1 = pegada a la cámara.")]
     private float _factor = 0.5f;
 
