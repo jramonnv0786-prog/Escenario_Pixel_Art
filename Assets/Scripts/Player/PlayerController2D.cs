@@ -102,7 +102,8 @@ public class PlayerController2D : MonoBehaviour
 
     private void Update()
     {
-        if (!ControlEnabled)
+        // Con el juego en pausa (timeScale 0) no se guarda ninguna pulsación para después.
+        if (!ControlEnabled || Time.timeScale == 0f)
         {
             return;
         }
