@@ -28,12 +28,14 @@ public class LevelManager : MonoBehaviour
     private float _victoryDelaySeconds = 2f;
 
     private Vector3 _respawnPosition;
+    private int _coins;
     private bool _isRespawning;
     private bool _isLevelComplete;
 
     public static LevelManager Instance { get; private set; }
 
     public int Lives => _lives;
+    public int Coins => _coins;
     public bool IsLevelComplete => _isLevelComplete;
 
     private void Awake()
@@ -47,6 +49,11 @@ public class LevelManager : MonoBehaviour
 
         _respawnPosition = _spawnPoint != null ? _spawnPoint.position : _player.transform.position;
         _player.transform.position = _respawnPosition;
+    }
+
+    public void AddCoin()
+    {
+        _coins++;
     }
 
     public void KillPlayer()

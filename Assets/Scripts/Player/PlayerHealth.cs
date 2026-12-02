@@ -3,9 +3,12 @@ using UnityEngine;
 // Salud del jugador dentro de cada vida del marcador: aguanta varios golpes de enemigo.
 // Al quedarse sin salud, pide al LevelManager que reste una vida y haga el respawn.
 // Basado en el ejemplo PlayerHealth de la guía de estilo de C# del módulo.
-[RequireComponent(typeof(PlayerController2D))]
+[RequireComponent(typeof(PlayerController2D), typeof(Animator))]
 public class PlayerHealth : MonoBehaviour
 {
+    // Parámetro del Animator: mientras es true, el estado Hurt hace parpadear el sprite.
+    private const string IsInvulnerableParameter = "IsInvulnerable";
+
     [Header("Salud")]
     [SerializeField, Min(1)]
     [Tooltip("Golpes de enemigo que aguanta antes de perder una vida. Muere al recibir este número de golpes.")]
@@ -25,6 +28,7 @@ public class PlayerHealth : MonoBehaviour
     private float _knockbackHeight = 1f;
 
     private PlayerController2D _controller;
+    private Animator _animator;
     private int _currentHealth;
     private float _invulnerableTimer;
 
@@ -34,6 +38,7 @@ public class PlayerHealth : MonoBehaviour
     private void Awake()
     {
         _controller = GetComponent<PlayerController2D>();
+        _animator = GetComponent<Animator>();
         _maxHealth = Mathf.Max(1, _maxHealth);
     }
 
@@ -50,6 +55,8 @@ public class PlayerHealth : MonoBehaviour
         {
             _invulnerableTimer -= Time.deltaTime;
         }
+
+        _animator.SetBool(IsInvulnerableParameter, IsInvulnerable);
     }
 
     public void TakeDamage(int damageAmount, Vector2 damageSource)

@@ -263,7 +263,6 @@ GameObject:
   m_Component:
   - component: {fileID: 190455303}
   - component: {fileID: 190455305}
-  - component: {fileID: 190455304}
   m_Layer: 0
   m_Name: Forest
   m_TagString: Untagged
@@ -286,19 +285,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 930191441}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &190455304
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 190455302}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2baa6d512b7232b49ab146df72911cb1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  _factor: 0.5
 --- !u!212 &190455305
 SpriteRenderer:
   serializedVersion: 3
@@ -835,8 +821,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1853546269}
-        m_TargetAssemblyTypeName: PauseMenu, Assembly-CSharp
+      - m_Target: {fileID: 1853546271}
+        m_TargetAssemblyTypeName: MenuController, Assembly-CSharp
         m_MethodName: Resume
         m_Mode: 0
         m_Arguments:
@@ -4490,7 +4476,8 @@ Transform:
   m_LocalPosition: {x: 10, y: 5.625, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 2050556067}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &519420033
@@ -5582,8 +5569,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1853546269}
-        m_TargetAssemblyTypeName: PauseMenu, Assembly-CSharp
+      - m_Target: {fileID: 1853546271}
+        m_TargetAssemblyTypeName: MenuController, Assembly-CSharp
         m_MethodName: GoToMainMenu
         m_Mode: 0
         m_Arguments:
@@ -5738,7 +5725,7 @@ GameObject:
   - component: {fileID: 732414056}
   - component: {fileID: 732414055}
   - component: {fileID: 732414061}
-  - component: {fileID: 732414060}
+  - component: {fileID: 732414062}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -5918,19 +5905,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &732414060
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 732414054}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 79c87f5744b80f749b7e4e1ec7c0e3b3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerHurtFeedback
-  _blinksPerSecond: 10
 --- !u!114 &732414061
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5947,6 +5921,28 @@ MonoBehaviour:
   _invulnerabilitySeconds: 1
   _knockbackSpeed: 5
   _knockbackHeight: 1
+--- !u!95 &732414062
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 732414054}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: e3ca2b93fea455f44ad0da4c4220a88c, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &765680516
 GameObject:
   m_ObjectHideFlags: 0
@@ -6252,7 +6248,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2050556067}
   - {fileID: 1651733771}
   - {fileID: 190455303}
   m_Father: {fileID: 464755341}
@@ -7967,8 +7962,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1853546269}
-        m_TargetAssemblyTypeName: PauseMenu, Assembly-CSharp
+      - m_Target: {fileID: 1853546271}
+        m_TargetAssemblyTypeName: MenuController, Assembly-CSharp
         m_MethodName: RestartLevel
         m_Mode: 0
         m_Arguments:
@@ -8041,7 +8036,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1651733771}
   - component: {fileID: 1651733773}
-  - component: {fileID: 1651733772}
   m_Layer: 0
   m_Name: Mountains
   m_TagString: Untagged
@@ -8064,19 +8058,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 930191441}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1651733772
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1651733770}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2baa6d512b7232b49ab146df72911cb1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  _factor: 0.8
 --- !u!212 &1651733773
 SpriteRenderer:
   serializedVersion: 3
@@ -8923,29 +8904,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1853546270}
-  - component: {fileID: 1853546269}
+  - component: {fileID: 1853546271}
   m_Layer: 0
-  m_Name: PauseMenu
+  m_Name: MenuController
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1853546269
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1853546268}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 789a811027c38aa4bbbeba933360046c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
-  _pausePanel: {fileID: 2094012415}
-  _firstSelectedButton: {fileID: 349911212}
-  _mainMenuScene: 01_MainMenu
 --- !u!4 &1853546270
 Transform:
   m_ObjectHideFlags: 0
@@ -8961,6 +8927,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1853546271
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1853546268}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d06a5480c8872a94e9d19b55a1e06452, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuController
+  _firstLevelScene: 02_Level01
+  _mainMenuScene: 01_MainMenu
+  _pausePanel: {fileID: 2094012415}
+  _firstPauseButton: {fileID: 349911212}
 --- !u!1 &1918036283
 GameObject:
   m_ObjectHideFlags: 0
@@ -9588,9 +9570,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 2027252697}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ebb65f03944604a49955eb131c4c546a, type: 3}
+  m_Script: {fileID: 11500000, guid: 1f01dac2cea064e42959b991e4f4255b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KillZone
+  m_EditorClassIdentifier: Assembly-CSharp::LevelTrigger
+  _type: 1
 --- !u!1 &2041516938
 GameObject:
   m_ObjectHideFlags: 0
@@ -9679,9 +9662,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 2041516938}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 037f0040eaa61e34ba298fe6c12ac217, type: 3}
+  m_Script: {fileID: 11500000, guid: 1f01dac2cea064e42959b991e4f4255b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Goal
+  m_EditorClassIdentifier: Assembly-CSharp::LevelTrigger
+  _type: 0
 --- !u!1 &2042581943
 GameObject:
   m_ObjectHideFlags: 0
@@ -9784,7 +9768,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2050556067}
   - component: {fileID: 2050556069}
-  - component: {fileID: 2050556068}
   m_Layer: 0
   m_Name: Sky
   m_TagString: Untagged
@@ -9801,25 +9784,12 @@ Transform:
   m_GameObject: {fileID: 2050556066}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 30, y: 5.625, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 930191441}
+  m_Father: {fileID: 519420032}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2050556068
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2050556066}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2baa6d512b7232b49ab146df72911cb1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  _factor: 0.95
 --- !u!212 &2050556069
 SpriteRenderer:
   serializedVersion: 3

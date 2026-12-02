@@ -3,33 +3,42 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
-// Menú de pausa: se abre y se cierra con Escape (o Start en el mando).
+// Botones de los menús y pausa con Escape (o Start en el mando).
+// En el menú principal el panel de pausa se deja vacío y la pausa no se usa.
 // Pausar es poner Time.timeScale a 0: así se paran la física, los enemigos y los temporizadores.
-public class PauseMenu : MonoBehaviour
+public class MenuController : MonoBehaviour
 {
-    [Header("Referencias")]
+    [Header("Escenas")]
     [SerializeField]
-    [Tooltip("Panel con los botones de pausa. Se oculta al empezar.")]
+    [Tooltip("Escena que carga el botón Jugar.")]
+    private string _firstLevelScene = "02_Level01";
+
+    [SerializeField]
+    [Tooltip("Escena que carga el botón Menú.")]
+    private string _mainMenuScene = "01_MainMenu";
+
+    [Header("Pausa (solo en los niveles)")]
+    [SerializeField]
+    [Tooltip("Panel con los botones de pausa. Vacío en el menú principal.")]
     private GameObject _pausePanel;
 
     [SerializeField]
-    [Tooltip("Botón seleccionado al abrir la pausa, para poder usarla con teclado o mando.")]
-    private GameObject _firstSelectedButton;
-
-    [Header("Escenas")]
-    [SerializeField]
-    private string _mainMenuScene = "01_MainMenu";
+    [Tooltip("Botón seleccionado al abrir la pausa, para usarla con teclado o mando.")]
+    private GameObject _firstPauseButton;
 
     private bool _isPaused;
 
     private void Start()
     {
-        _pausePanel.SetActive(false);
+        if (_pausePanel != null)
+        {
+            _pausePanel.SetActive(false);
+        }
     }
 
     private void Update()
     {
-        if (!WasPausePressed())
+        if (_pausePanel == null || !WasPausePressed())
         {
             return;
         }
@@ -42,6 +51,21 @@ public class PauseMenu : MonoBehaviour
         {
             Pause();
         }
+    }
+
+    public void PlayGame()
+    {
+        SceneManager.LoadScene(_firstLevelScene);
+    }
+
+    public void QuitGame()
+    {
+        // Application.Quit no hace nada dentro del editor, así que ahí se para el modo Play.
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
     }
 
     public void Resume()
@@ -64,7 +88,7 @@ public class PauseMenu : MonoBehaviour
     private void Pause()
     {
         SetPaused(true);
-        EventSystem.current.SetSelectedGameObject(_firstSelectedButton);
+        EventSystem.current.SetSelectedGameObject(_firstPauseButton);
     }
 
     private void SetPaused(bool paused)
@@ -72,7 +96,11 @@ public class PauseMenu : MonoBehaviour
         _isPaused = paused;
         Time.timeScale = paused ? 0f : 1f;
         AudioListener.pause = paused;
-        _pausePanel.SetActive(paused);
+
+        if (_pausePanel != null)
+        {
+            _pausePanel.SetActive(paused);
+        }
     }
 
     private static bool WasPausePressed()
