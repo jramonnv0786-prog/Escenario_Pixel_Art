@@ -3,12 +3,11 @@ using UnityEngine;
 public enum TriggerType
 {
     Goal,
-    KillZone,
-    Coin
+    KillZone
 }
 
 // Zonas del nivel que reaccionan cuando el jugador entra en su trigger:
-// la meta (punto B), la zona de caída bajo el nivel y las monedas.
+// la meta (punto B) y la zona de caída bajo el nivel.
 public class LevelTrigger : MonoBehaviour
 {
     [SerializeField]
@@ -36,10 +35,6 @@ public class LevelTrigger : MonoBehaviour
             case TriggerType.KillZone:
                 LevelManager.Instance.KillPlayer();
                 break;
-            case TriggerType.Coin:
-                LevelManager.Instance.AddCoin();
-                HideAndDestroy();
-                break;
         }
     }
 
@@ -49,13 +44,5 @@ public class LevelTrigger : MonoBehaviour
         {
             audioSource.PlayOneShot(_sound);
         }
-    }
-
-    private void HideAndDestroy()
-    {
-        // La moneda desaparece al momento, pero el objeto espera a que termine su sonido.
-        GetComponent<Collider2D>().enabled = false;
-        GetComponent<SpriteRenderer>().enabled = false;
-        Destroy(gameObject, _sound != null ? _sound.length : 0f);
     }
 }

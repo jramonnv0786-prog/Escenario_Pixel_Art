@@ -26,7 +26,22 @@ public class MenuController : MonoBehaviour
     [Tooltip("Botón seleccionado al abrir la pausa, para usarla con teclado o mando.")]
     private GameObject _firstPauseButton;
 
+    [SerializeField]
+    [Tooltip("Efecto que suena al abrir la pausa. Necesita un AudioSource en el objeto.")]
+    private AudioClip _pauseSound;
+
+    private AudioSource _audioSource;
     private bool _isPaused;
+
+    private void Awake()
+    {
+        // La pausa silencia todo el audio (AudioListener.pause); esta fuente se salta ese silencio
+        // para que el sonido de pausa se oiga.
+        if (TryGetComponent(out _audioSource))
+        {
+            _audioSource.ignoreListenerPause = true;
+        }
+    }
 
     private void Start()
     {
@@ -88,6 +103,12 @@ public class MenuController : MonoBehaviour
     private void Pause()
     {
         SetPaused(true);
+
+        if (_audioSource != null && _pauseSound != null)
+        {
+            _audioSource.PlayOneShot(_pauseSound);
+        }
+
         EventSystem.current.SetSelectedGameObject(_firstPauseButton);
     }
 
