@@ -5,8 +5,11 @@ using UnityEngine;
 // si le cae encima, el enemigo muere y el jugador rebota;
 // si le toca de lado, le hace daño (PlayerHealth decide cuándo pierde la vida).
 [RequireComponent(typeof(Rigidbody2D), typeof(BoxCollider2D), typeof(EnemyPatrol))]
+[RequireComponent(typeof(Animator))]
 public class EnemyStomp : MonoBehaviour
 {
+    private const string SquashTrigger = "Squash";
+
     [Header("Pisotón")]
     [SerializeField, Min(0f)]
     [Tooltip("Altura del rebote del jugador al pisar al enemigo, en tiles.")]
@@ -22,16 +25,10 @@ public class EnemyStomp : MonoBehaviour
     [Tooltip("Segundos que se ve el enemigo aplastado antes de desaparecer.")]
     private float _removeDelaySeconds = 0.5f;
 
-    [Header("Referencias")]
-    [SerializeField]
-    [Tooltip("Sprite que se muestra cuando el enemigo queda aplastado.")]
-    private Sprite _squashedSprite;
-
     private Rigidbody2D _rigidbody;
     private BoxCollider2D _collider;
     private EnemyPatrol _patrol;
-    private SpriteRenderer _spriteRenderer;
-    private SpriteFlipbook _flipbook;
+    private Animator _animator;
     private bool _isDead;
 
     private void Awake()
@@ -39,8 +36,7 @@ public class EnemyStomp : MonoBehaviour
         _rigidbody = GetComponent<Rigidbody2D>();
         _collider = GetComponent<BoxCollider2D>();
         _patrol = GetComponent<EnemyPatrol>();
-        _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-        _flipbook = GetComponentInChildren<SpriteFlipbook>();
+        _animator = GetComponent<Animator>();
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -117,15 +113,8 @@ public class EnemyStomp : MonoBehaviour
         _isDead = true;
         _patrol.Stop();
 
-        if (_flipbook != null)
-        {
-            _flipbook.Stop();
-        }
-
-        if (_squashedSprite != null)
-        {
-            _spriteRenderer.sprite = _squashedSprite;
-        }
+        // El Animator pasa del estado Walk a Squashed (sprite aplastado).
+        _animator.SetTrigger(SquashTrigger);
 
         // Sin collider caería por el suelo, así que se congela en el sitio.
         _collider.enabled = false;

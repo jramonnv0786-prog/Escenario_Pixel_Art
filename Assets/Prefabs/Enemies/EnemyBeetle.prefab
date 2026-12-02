@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 9162464081029683078}
   - component: {fileID: 8963688376182879046}
   - component: {fileID: 6930371797905505034}
-  - component: {fileID: 2368914528501605359}
   - component: {fileID: 7186144675836241236}
   - component: {fileID: 7174647316768630526}
+  - component: {fileID: 2961330839248404868}
   m_Layer: 0
   m_Name: EnemyBeetle
   m_TagString: Untagged
@@ -170,22 +170,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.8, y: 0.6}
   m_EdgeRadius: 0
---- !u!114 &2368914528501605359
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3378400565903569290}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 905863f427c8b9e4da334fd2e0410bd0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpriteFlipbook
-  _frames:
-  - {fileID: 21300000, guid: f2963357f290a984cb963a1db3aa8017, type: 3}
-  - {fileID: 21300000, guid: ecee97ae470f1284983b7a3bbfaea467, type: 3}
-  _framesPerSecond: 6
 --- !u!114 &7186144675836241236
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -213,5 +197,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStomp
   _bounceHeight: 2
+  _contactDamage: 1
   _removeDelaySeconds: 0.5
-  _squashedSprite: {fileID: 21300000, guid: d1e79f8a4030c284fa7d735d804df054, type: 3}
+--- !u!95 &2961330839248404868
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3378400565903569290}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 295af825ca4344c43b5e9cdaa37c6c3d, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
