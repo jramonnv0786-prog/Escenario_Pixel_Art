@@ -37,3 +37,7 @@ Thumbs.db
 
 # Herramientas de editor retiradas (copia local, no se entrega)
 /_backup_editor_tools/
+
+# Restos temporales de la entrega v3
+/Entrega_Actividad/_v3_tmp/
+/Entrega_Actividad/ziutGOLU
