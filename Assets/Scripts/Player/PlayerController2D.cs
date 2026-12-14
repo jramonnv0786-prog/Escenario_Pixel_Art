@@ -1,13 +1,14 @@
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
-// Control de plataformas 2D: caminar y correr con aceleración, salto de altura variable,
-// coyote time, jump buffer y más gravedad al caer.
+// Jugador: se mueve (andar, correr y salto de altura variable) y tiene salud.
+// Aguanta varios golpes por vida; al quedarse sin salud, el LevelManager le quita una vida.
 [RequireComponent(typeof(Rigidbody2D), typeof(BoxCollider2D), typeof(AudioSource))]
+[RequireComponent(typeof(Animator))]
 public class PlayerController2D : MonoBehaviour
 {
-    private const float InputDeadZone = 0.01f;
-    private const float RisingSpeedThreshold = 0.05f;
+    private const string IsInvulnerableParameter = "IsInvulnerable";
 
     [Header("Movimiento")]
     [SerializeField, Min(0f)]
@@ -15,20 +16,12 @@ public class PlayerController2D : MonoBehaviour
     private float _walkSpeed = 6f;
 
     [SerializeField, Min(0f)]
-    [Tooltip("Velocidad al correr, en tiles por segundo.")]
+    [Tooltip("Velocidad al correr (manteniendo Shift).")]
     private float _runSpeed = 9.5f;
 
     [SerializeField, Min(0f)]
-    [Tooltip("Cuánto gana velocidad por segundo al moverse.")]
+    [Tooltip("Cuánta velocidad gana o pierde por segundo.")]
     private float _acceleration = 60f;
-
-    [SerializeField, Min(0f)]
-    [Tooltip("Cuánto pierde velocidad por segundo al soltar la dirección.")]
-    private float _deceleration = 70f;
-
-    [SerializeField, Range(0f, 1f)]
-    [Tooltip("Proporción de control horizontal en el aire (1 = igual que en el suelo).")]
-    private float _airControl = 0.65f;
 
     [Header("Salto")]
     [SerializeField, Min(0f)]
@@ -36,60 +29,64 @@ public class PlayerController2D : MonoBehaviour
     private float _jumpHeight = 3.6f;
 
     [SerializeField, Range(0f, 1f)]
-    [Tooltip("Velocidad de subida que se conserva al soltar el botón antes de tiempo.")]
+    [Tooltip("Parte de la velocidad de subida que queda si se suelta el botón antes de tiempo.")]
     private float _jumpCutMultiplier = 0.45f;
 
-    [SerializeField, Min(1f)]
-    [Tooltip("Multiplicador de la gravedad al caer, para un salto con peso.")]
-    private float _fallGravityMultiplier = 1.9f;
-
-    [SerializeField, Min(0f)]
-    [Tooltip("Velocidad máxima de caída, en tiles por segundo.")]
-    private float _maxFallSpeed = 18f;
-
-    [SerializeField, Min(0f)]
-    [Tooltip("Segundos en los que aún se puede saltar después de dejar el suelo.")]
-    private float _coyoteTimeSeconds = 0.1f;
-
-    [SerializeField, Min(0f)]
-    [Tooltip("Segundos que se recuerda la pulsación de salto antes de tocar el suelo.")]
-    private float _jumpBufferSeconds = 0.1f;
-
-    [Header("Suelo")]
     [SerializeField]
     [Tooltip("Tamaño de la caja que comprueba el suelo bajo los pies.")]
     private Vector2 _groundCheckSize = new Vector2(0.5f, 0.08f);
 
+    [Header("Salud")]
+    [SerializeField, Min(1)]
+    [Tooltip("Golpes de enemigo que aguanta en cada vida.")]
+    private int _maxHealth = 2;
+
+    [SerializeField, Min(0f)]
+    [Tooltip("Segundos sin recibir daño después de un golpe.")]
+    private float _invulnerabilitySeconds = 1f;
+
+    [SerializeField, Min(0f)]
+    [Tooltip("Velocidad con la que sale despedido al recibir un golpe.")]
+    private float _knockbackSpeed = 5f;
+
+    [SerializeField, Min(0f)]
+    [Tooltip("Altura del pequeño salto al recibir un golpe, en tiles.")]
+    private float _knockbackHeight = 1f;
+
+    [SerializeField]
+    [Tooltip("Se conecta en el Inspector al texto de salud del HUD.")]
+    private UnityEvent<string> _onHealthChanged;
+
     [Header("Sonido")]
     [SerializeField]
-    [Tooltip("Efecto que suena al saltar.")]
     private AudioClip _jumpSound;
 
-    private readonly Collider2D[] _groundHits = new Collider2D[8];
+    [SerializeField]
+    private AudioClip _hurtSound;
 
     private Rigidbody2D _rigidbody;
     private BoxCollider2D _collider;
-    private ContactFilter2D _groundFilter;
     private SpriteRenderer _spriteRenderer;
     private AudioSource _audioSource;
+    private Animator _animator;
     private InputAction _moveAction;
     private InputAction _jumpAction;
     private InputAction _runAction;
-    private float _baseGravity;
-    private float _coyoteCounter;
-    private float _jumpBufferCounter;
     private bool _isGrounded;
+    private bool _jumpRequested;
+    private int _currentHealth;
+    private float _invulnerableTimer;
 
     public bool ControlEnabled { get; set; } = true;
+    public bool IsInvulnerable => _invulnerableTimer > 0f;
 
     private void Awake()
     {
         _rigidbody = GetComponent<Rigidbody2D>();
         _collider = GetComponent<BoxCollider2D>();
-        _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        _spriteRenderer = GetComponent<SpriteRenderer>();
         _audioSource = GetComponent<AudioSource>();
-        _baseGravity = _rigidbody.gravityScale;
-        _groundFilter = ContactFilter2D.noFilter; // Los triggers se descartan en CheckGround.
+        _animator = GetComponent<Animator>();
         CreateInputActions();
     }
 
@@ -98,6 +95,11 @@ public class PlayerController2D : MonoBehaviour
         _moveAction.Enable();
         _jumpAction.Enable();
         _runAction.Enable();
+
+        // El LevelManager desactiva y reactiva al jugador al reaparecer: vuelve con la salud llena.
+        _currentHealth = _maxHealth;
+        _invulnerableTimer = 0f;
+        UpdateHealthText();
     }
 
     private void OnDisable()
@@ -109,22 +111,25 @@ public class PlayerController2D : MonoBehaviour
 
     private void Update()
     {
-        // Con el juego en pausa (timeScale 0) no se guarda ninguna pulsación para después.
+        if (_invulnerableTimer > 0f)
+        {
+            _invulnerableTimer -= Time.deltaTime;
+        }
+
+        _animator.SetBool(IsInvulnerableParameter, IsInvulnerable);
+
+        // En pausa (timeScale 0) no se lee el teclado.
         if (!ControlEnabled || Time.timeScale == 0f)
         {
             return;
         }
 
-        if (_jumpAction.WasPressedThisFrame())
+        if (_jumpAction.WasPressedThisFrame() && _isGrounded)
         {
-            _jumpBufferCounter = _jumpBufferSeconds;
-        }
-        else
-        {
-            _jumpBufferCounter -= Time.deltaTime;
+            _jumpRequested = true;
         }
 
-        // Salto variable: al soltar el botón mientras sube, se corta la subida.
+        // Salto variable: si se suelta el botón mientras sube, el salto se corta.
         if (_jumpAction.WasReleasedThisFrame() && _rigidbody.linearVelocity.y > 0f)
         {
             Vector2 velocity = _rigidbody.linearVelocity;
@@ -135,26 +140,26 @@ public class PlayerController2D : MonoBehaviour
     private void FixedUpdate()
     {
         CheckGround();
-        _coyoteCounter = _isGrounded ? _coyoteTimeSeconds : _coyoteCounter - Time.fixedDeltaTime;
 
         float moveInput = ControlEnabled ? _moveAction.ReadValue<float>() : 0f;
-        float horizontalSpeed = CalculateHorizontalSpeed(moveInput);
+        bool isRunning = ControlEnabled && _runAction.IsPressed();
+        float targetSpeed = moveInput * (isRunning ? _runSpeed : _walkSpeed);
+        float horizontalSpeed = Mathf.MoveTowards(_rigidbody.linearVelocity.x, targetSpeed, _acceleration * Time.fixedDeltaTime);
         float verticalSpeed = _rigidbody.linearVelocity.y;
 
-        if (_jumpBufferCounter > 0f && _coyoteCounter > 0f)
+        if (_jumpRequested)
         {
             verticalSpeed = CalculateJumpSpeed(_jumpHeight);
-            _jumpBufferCounter = 0f;
-            _coyoteCounter = 0f;
-            _isGrounded = false;
+            _jumpRequested = false;
             _audioSource.PlayOneShot(_jumpSound);
         }
 
-        _rigidbody.gravityScale = verticalSpeed < 0f ? _baseGravity * _fallGravityMultiplier : _baseGravity;
-        verticalSpeed = Mathf.Max(verticalSpeed, -_maxFallSpeed);
         _rigidbody.linearVelocity = new Vector2(horizontalSpeed, verticalSpeed);
 
-        UpdateFacing(moveInput);
+        if (moveInput != 0f)
+        {
+            _spriteRenderer.flipX = moveInput < 0f;
+        }
     }
 
     // Rebote al pisar a un enemigo. La altura va en tiles.
@@ -163,15 +168,34 @@ public class PlayerController2D : MonoBehaviour
         _rigidbody.linearVelocity = new Vector2(_rigidbody.linearVelocity.x, CalculateJumpSpeed(height));
     }
 
-    // Retroceso al recibir un golpe: velocidad horizontal en tiles por segundo y altura en tiles.
-    public void Knockback(float horizontalSpeed, float height)
-    {
-        _rigidbody.linearVelocity = new Vector2(horizontalSpeed, CalculateJumpSpeed(height));
-    }
-
     public void Stop()
     {
         _rigidbody.linearVelocity = Vector2.zero;
+    }
+
+    public void TakeDamage(Vector2 damageSource)
+    {
+        // Sin control (nivel terminado o reapareciendo) no recibe golpes.
+        if (!ControlEnabled || IsInvulnerable || _currentHealth <= 0)
+        {
+            return;
+        }
+
+        _currentHealth--;
+        _audioSource.PlayOneShot(_hurtSound);
+        UpdateHealthText();
+
+        if (_currentHealth == 0)
+        {
+            LevelManager.Instance.KillPlayer();
+            return;
+        }
+
+        _invulnerableTimer = _invulnerabilitySeconds;
+
+        // Sale despedido en sentido contrario al enemigo.
+        float pushDirection = transform.position.x >= damageSource.x ? 1f : -1f;
+        _rigidbody.linearVelocity = new Vector2(pushDirection * _knockbackSpeed, CalculateJumpSpeed(_knockbackHeight));
     }
 
     private void CreateInputActions()
@@ -184,7 +208,6 @@ public class PlayerController2D : MonoBehaviour
             .With("Negative", "<Keyboard>/leftArrow")
             .With("Positive", "<Keyboard>/rightArrow");
         _moveAction.AddBinding("<Gamepad>/leftStick/x");
-        _moveAction.AddBinding("<Gamepad>/dpad/x");
 
         _jumpAction = new InputAction("Jump", InputActionType.Button);
         _jumpAction.AddBinding("<Keyboard>/space");
@@ -197,72 +220,36 @@ public class PlayerController2D : MonoBehaviour
         _runAction.AddBinding("<Gamepad>/buttonWest");
     }
 
-    private float CalculateHorizontalSpeed(float moveInput)
-    {
-        bool isRunning = ControlEnabled && _runAction.IsPressed();
-        float targetSpeed = moveInput * (isRunning ? _runSpeed : _walkSpeed);
-        float rate = Mathf.Abs(targetSpeed) > InputDeadZone ? _acceleration : _deceleration;
-
-        if (!_isGrounded)
-        {
-            rate *= _airControl;
-        }
-
-        return Mathf.MoveTowards(_rigidbody.linearVelocity.x, targetSpeed, rate * Time.fixedDeltaTime);
-    }
-
-    // Velocidad inicial necesaria para subir una altura dada: v = raíz(2 · g · h).
+    // Velocidad inicial para subir una altura: v = raíz(2 · g · h).
     private float CalculateJumpSpeed(float height)
     {
-        return Mathf.Sqrt(2f * height * Mathf.Abs(Physics2D.gravity.y) * _baseGravity);
+        return Mathf.Sqrt(2f * height * Mathf.Abs(Physics2D.gravity.y) * _rigidbody.gravityScale);
     }
 
     private void CheckGround()
     {
+        _isGrounded = false;
+
         // Mientras sube no cuenta como suelo; así atraviesa las plataformas de un solo sentido.
-        if (_rigidbody.linearVelocity.y > RisingSpeedThreshold)
+        if (_rigidbody.linearVelocity.y > 0.05f)
         {
-            _isGrounded = false;
             return;
         }
 
-        Vector2 feetPosition = GetFeetPosition(_collider);
-        int hitCount = Physics2D.OverlapBox(feetPosition, _groundCheckSize, 0f, _groundFilter, _groundHits);
-        _isGrounded = false;
+        Vector2 feetPosition = (Vector2)transform.position + _collider.offset + Vector2.down * (_collider.size.y * 0.5f);
 
-        for (int i = 0; i < hitCount; i++)
+        foreach (Collider2D hit in Physics2D.OverlapBoxAll(feetPosition, _groundCheckSize, 0f))
         {
-            Collider2D hit = _groundHits[i];
-
-            if (hit != null && !hit.isTrigger && hit.attachedRigidbody != _rigidbody)
+            if (hit != _collider && !hit.isTrigger)
             {
                 _isGrounded = true;
-                break;
+                return;
             }
         }
     }
 
-    private Vector2 GetFeetPosition(BoxCollider2D box)
+    private void UpdateHealthText()
     {
-        return (Vector2)transform.position + box.offset + Vector2.down * (box.size.y * 0.5f);
-    }
-
-    private void UpdateFacing(float moveInput)
-    {
-        if (_spriteRenderer != null && Mathf.Abs(moveInput) > InputDeadZone)
-        {
-            _spriteRenderer.flipX = moveInput < 0f;
-        }
-    }
-
-    private void OnDrawGizmosSelected()
-    {
-        if (!TryGetComponent(out BoxCollider2D box))
-        {
-            return;
-        }
-
-        Gizmos.color = Color.green;
-        Gizmos.DrawWireCube(GetFeetPosition(box), _groundCheckSize);
+        _onHealthChanged.Invoke($"SALUD {_currentHealth}/{_maxHealth}");
     }
 }

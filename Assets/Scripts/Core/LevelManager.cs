@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 
-// Reglas del nivel: vidas, respawn en el SpawnPoint y paso al siguiente nivel.
+// Reglas del nivel: vidas, reaparición en el SpawnPoint y final del nivel.
 public class LevelManager : MonoBehaviour
 {
     [Header("Referencias")]
@@ -24,8 +24,11 @@ public class LevelManager : MonoBehaviour
     [Tooltip("Segundos entre perder una vida y reaparecer.")]
     private float _respawnDelaySeconds = 0.6f;
 
+    [Header("Eventos (se conectan en el Inspector)")]
+    [SerializeField]
+    [Tooltip("Texto de vidas del HUD.")]
+    private UnityEvent<string> _onLivesChanged;
 
-    [Header("Eventos")]
     [SerializeField]
     [Tooltip("Qué pasa al llegar a la meta. Se conecta en el Inspector: mostrar el panel final.")]
     private UnityEvent _onLevelCompleted;
@@ -50,6 +53,11 @@ public class LevelManager : MonoBehaviour
 
         _respawnPosition = _spawnPoint != null ? _spawnPoint.position : _player.transform.position;
         _player.transform.position = _respawnPosition;
+    }
+
+    private void Start()
+    {
+        UpdateLivesText();
     }
 
     public void KillPlayer()
@@ -79,6 +87,7 @@ public class LevelManager : MonoBehaviour
     {
         _isRespawning = true;
         _lives--;
+        UpdateLivesText();
         _player.ControlEnabled = false;
         _player.Stop();
         _player.gameObject.SetActive(false);
@@ -96,5 +105,10 @@ public class LevelManager : MonoBehaviour
         _player.gameObject.SetActive(true);
         _player.ControlEnabled = true;
         _isRespawning = false;
+    }
+
+    private void UpdateLivesText()
+    {
+        _onLivesChanged.Invoke($"VIDAS {Mathf.Max(_lives, 0)}");
     }
 }
