@@ -79,7 +79,3 @@ Pixel Perfect) y **eventos del Inspector** (HUD y panel de nivel completado).
 | TMP Essential Resources | Unity Technologies | Unity Companion License |
 
 El listado completo con enlaces está en `Entrega_Actividad/Listado_Recursos_Externos.pdf`.
-
-## Uso de IA
-
-Recursos gráficos y código generados con ayuda de IA (Claude), revisados y montados en Unity.
