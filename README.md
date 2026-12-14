@@ -48,7 +48,3 @@ originales del escenario (`escenario_capas.psd`, `escenario_capas.ora` y los PNG
 1. Unity Hub → *Add* → *Add project from disk* → carpeta del repositorio (Unity 6).
 2. Abre `Assets/Scenes/SampleScene` y pulsa *Play*.
 3. Controles: A/D o flechas para moverse, Espacio/W para saltar y Shift para correr.
-
-## Uso de IA
-
-Recursos gráficos y código generados con ayuda de IA (Claude), revisados y montados en Unity.
